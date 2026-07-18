@@ -3,8 +3,10 @@ import { createApp } from './scene.js';
 import { loadModel } from './loadModel.js';
 import { computeFraming } from './framing.js';
 import { setupControls } from './controls.js';
+import { setupErpPanel } from './erp/panel.js';
 
 const app = createApp(document.querySelector('#app'));
+setupErpPanel(document.querySelector('#erp'));
 const loadingEl = document.querySelector('#loading');
 const pctEl = document.querySelector('#loading-pct');
 

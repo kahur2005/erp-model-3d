@@ -1,0 +1,103 @@
+#erp {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 56px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+.erp-toggle {
+  pointer-events: auto;
+  writing-mode: vertical-rl;
+  padding: 10px 6px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: rgba(22, 27, 34, 0.92);
+  color: #c9d1d9;
+  font: inherit;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.erp-toggle:hover { background: #21262d; }
+
+.erp-panel {
+  pointer-events: auto;
+  width: 300px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: rgba(22, 27, 34, 0.92);
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 14px;
+  color: #c9d1d9;
+}
+#erp.erp-collapsed .erp-panel { display: none; }
+
+.erp-panel h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.erp-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.erp-field-label { color: #8b949e; }
+.erp-field-control { display: flex; align-items: center; gap: 5px; }
+.erp-field input {
+  width: 84px;
+  padding: 3px 6px;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  background: #0d1117;
+  color: #e6edf3;
+  font: inherit;
+  text-align: right;
+}
+.erp-field-unit { color: #8b949e; font-size: 11px; min-width: 58px; }
+
+.erp-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin: 12px 0 10px;
+}
+.erp-kpi {
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 7px 8px;
+}
+.erp-kpi-label { color: #8b949e; font-size: 11px; }
+.erp-kpi-value { color: #e6edf3; font-size: 15px; font-weight: 600; }
+.erp-kpi-unit { color: #8b949e; font-size: 10px; }
+
+.erp-badge {
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-weight: 600;
+  text-align: center;
+}
+.erp-badge[data-state="neutral"] { background: #21262d; color: #8b949e; border-color: #30363d; }
+.erp-badge[data-state="exceeds"] { background: #3d1418; color: #ff7b72; border-color: #6e2228; }
+.erp-badge[data-state="below"] { background: #12261e; color: #3fb950; border-color: #1f4a2e; }
+
+.erp-disclaimer {
+  margin: 10px 0 0;
+  color: #8b949e;
+  font-size: 11px;
+  font-style: italic;
+}
