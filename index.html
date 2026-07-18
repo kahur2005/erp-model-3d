@@ -8,10 +8,20 @@
       html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1117; }
       #app { position: fixed; inset: 0; }
       #app canvas { display: block; }
+      #loading {
+        position: fixed; inset: 0; display: flex;
+        align-items: center; justify-content: center;
+        color: #c9d1d9; font: 16px/1.4 system-ui, sans-serif;
+        background: #0d1117; transition: opacity .4s; z-index: 10;
+      }
+      #loading.done { opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
     <div id="app"></div>
+    <div id="loading">
+      <p>Loading facility model… <span id="loading-pct">0%</span></p>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
