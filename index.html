@@ -15,12 +15,30 @@
         background: #0d1117; transition: opacity .4s; z-index: 10;
       }
       #loading.done { opacity: 0; pointer-events: none; }
+      #hud {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+        display: flex; justify-content: space-between; align-items: flex-end;
+        padding: 10px 14px; pointer-events: none;
+        font: 12px/1.5 system-ui, sans-serif; color: #8b949e;
+      }
+      #hud a { color: #58a6ff; pointer-events: auto; text-decoration: none; }
+      #hud a:hover { text-decoration: underline; }
+      #controls-hint { opacity: .7; }
     </style>
   </head>
   <body>
     <div id="app"></div>
     <div id="loading">
       <p>Loading facility model… <span id="loading-pct">0%</span></p>
+    </div>
+    <div id="hud">
+      <div id="controls-hint">drag&nbsp;·&nbsp;orbit&ensp;|&ensp;wheel&nbsp;·&nbsp;zoom&ensp;|&ensp;right-drag&nbsp;·&nbsp;pan</div>
+      <div id="attribution">
+        "<a href="https://sketchfab.com/3d-models/thermal-power-plant-cooling-tower-ff3cdef5f8e24605b56648918e1f9a8a"
+            target="_blank" rel="noopener nofollow">Thermal power plant, Cooling tower</a>"
+        by <a href="https://sketchfab.com/Metazeon" target="_blank" rel="noopener nofollow">Metazeon</a>
+        — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
