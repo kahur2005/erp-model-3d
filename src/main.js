@@ -2,6 +2,7 @@ import { Box3 } from 'three';
 import { createApp } from './scene.js';
 import { loadModel } from './loadModel.js';
 import { computeFraming } from './framing.js';
+import { setupControls } from './controls.js';
 
 const app = createApp(document.querySelector('#app'));
 const loadingEl = document.querySelector('#loading');
@@ -21,8 +22,9 @@ async function init() {
     .add({ x: framing.distance * 0.6, y: framing.distance * 0.45, z: framing.distance * 0.6 });
   app.camera.lookAt(framing.center);
 
+  const controls = setupControls(app.camera, app.renderer.domElement, framing);
   loadingEl.classList.add('done');
-  app.start(() => {});
+  app.start(() => controls.update());
   return framing;
 }
 
